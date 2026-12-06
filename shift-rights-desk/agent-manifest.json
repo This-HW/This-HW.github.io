@@ -1,0 +1,82 @@
+{
+  "brand": "Shift Rights Desk",
+  "networks": [
+    {
+      "name": "shift_rights_desk",
+      "front_man": "rights_desk",
+      "hocon": "./shift_rights_desk.network.json",
+      "description": "계약서의 숫자로 주휴수당·최저임금·퇴직금·연차수당을 계산하고, 근거 조문과 함께 청구서를 만드는 알바 권리 데스크.",
+      "tags": [
+        "agentified-website",
+        "labor-rights",
+        "wage-calculator",
+        "korea"
+      ],
+      "sample_queries": [
+        "주휴수당이 왜 이만큼인지 계산식까지 보여 줘",
+        "시급을 10,500원으로 바꾸면 얼마가 달라져?",
+        "지금 계산대로 청구서 문장을 만들어 줘",
+        "고용노동부에 진정서를 대신 넣어 줄 수 있어?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "이 사이트는 다른 사이트의 네트워크를 부르지 않습니다. 공개 조문·최저임금 표만 bridge로 나눠 줍니다."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shift_rights_desk",
+    "front_man": "rights_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e5f52"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shift_rights_desk",
+        "front_man": "rights_desk",
+        "aliases": [
+          "shift_rights_desk",
+          "rights_desk"
+        ],
+        "url": "shift_rights_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case",
+      "set_case",
+      "draft_claim",
+      "get_rule",
+      "get_minimum_wage_rates"
+    ]
+  }
+}
