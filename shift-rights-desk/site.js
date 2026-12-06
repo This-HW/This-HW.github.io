@@ -12,7 +12,7 @@ import { App } from "./script.js";
 export class AssistantMount {
   /** The first chat message once the visitor has a key. */
   static GREETING =
-    "이 페이지의 계산 결과를 설명해 드릴게요. \"주휴수당이 왜 이만큼인지\", \"5인 미만이면 뭐가 달라지는지\", \"청구서 써 줘\"처럼 물어보세요. 먼저 ⚙ AI 모델 설정에서 본인의 키를 넣어 주세요.";
+    "이 페이지의 계산 결과를 설명해 드릴게요. \"주휴수당이 왜 이만큼인지\", \"5인 미만이면 뭐가 달라지는지\", \"청구서 써 줘\"처럼 물어보세요. 금액은 모두 이 페이지의 코드가 계산하고, 저는 그 계산과 근거 조문을 설명합니다.";
 
   /** No irreversible action on this page. */
   static DIALOGS = {};
